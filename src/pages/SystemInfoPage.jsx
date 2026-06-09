@@ -1,64 +1,167 @@
+import { useState } from "react";
+
 import {
-  Box,
   Paper,
   Typography,
+  Button,
   TextField,
-  Button
+  Grid,
+  Card,
+  CardContent
 } from "@mui/material";
+
+import {
+  parseSystemInfo
+} from "../utils/systemParser";
 
 export default function SystemInfoPage() {
 
+  const [text, setText] =
+    useState("");
+
+  const [result, setResult] =
+    useState(null);
+
+  const handleAnalyze = () => {
+
+    const parsed =
+      parseSystemInfo(text);
+
+    setResult(parsed);
+
+  };
+
   return (
 
-    <Box sx={{ p: 4 }}>
+    <div style={{ padding: 30 }}>
 
       <Typography
         variant="h4"
         gutterBottom
       >
-
         System Analyzer
-
-      </Typography>
-
-      <Typography
-        sx={{
-          mb: 3,
-          color: "#64748b"
-        }}
-      >
-
-        Upload or paste a
-        system information file.
-
       </Typography>
 
       <Paper
         sx={{
-          p: 4,
-          borderRadius: 3
+          p: 3,
+          mb: 3
         }}
       >
 
         <TextField
           multiline
-          rows={10}
+          rows={15}
           fullWidth
-          label="Paste System Information"
+          label="Paste systeminfo or System.txt"
+          value={text}
+          onChange={(e) =>
+            setText(
+              e.target.value
+            )
+          }
         />
 
         <Button
-          variant="contained"
           sx={{ mt: 2 }}
+          variant="contained"
+          onClick={handleAnalyze}
         >
-
           Analyze
-
         </Button>
 
       </Paper>
 
-    </Box>
+      {result && (
+
+        <Grid
+          container
+          spacing={2}
+        >
+
+          <Grid item xs={12} md={4}>
+            <Card>
+              <CardContent>
+                <Typography>
+                  Hostname
+                </Typography>
+                <Typography variant="h6">
+                  {result.hostname}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card>
+              <CardContent>
+                <Typography>
+                  OS Name
+                </Typography>
+                <Typography variant="h6">
+                  {result.osName}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card>
+              <CardContent>
+                <Typography>
+                  Available RAM
+                </Typography>
+                <Typography variant="h6">
+                  {result.availableMemory}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card>
+              <CardContent>
+                <Typography>
+                  BIOS Version
+                </Typography>
+                <Typography variant="h6">
+                  {result.biosVersion}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card>
+              <CardContent>
+                <Typography>
+                  Manufacturer
+                </Typography>
+                <Typography variant="h6">
+                  {result.manufacturer}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card>
+              <CardContent>
+                <Typography>
+                  Model
+                </Typography>
+                <Typography variant="h6">
+                  {result.model}
+                </Typography>
+              </CardContent>
+            </Card>
+          </Grid>
+
+        </Grid>
+
+      )}
+
+    </div>
 
   );
 
