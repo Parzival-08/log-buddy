@@ -7,8 +7,14 @@ import {
   TextField,
   Grid,
   Card,
-  CardContent
+  CardContent,
+  Box
 } from "@mui/material";
+
+import ComputerIcon from "@mui/icons-material/Computer";
+import MemoryIcon from "@mui/icons-material/Memory";
+import SecurityIcon from "@mui/icons-material/Security";
+import StorageIcon from "@mui/icons-material/Storage";
 
 import {
   parseSystemInfo
@@ -33,135 +39,396 @@ export default function SystemInfoPage() {
 
   return (
 
-    <div style={{ padding: 30 }}>
+    <Box sx={{ p: 4 }}>
 
       <Typography
-        variant="h4"
+        variant="h3"
+        fontWeight={700}
         gutterBottom
       >
         System Analyzer
       </Typography>
 
-      <Paper
+      <Typography
         sx={{
-          p: 3,
-          mb: 3
+          color: "#64748b",
+          mb: 4
         }}
       >
+        Extract key system information from
+        systeminfo logs, including hostname,
+        operating system, BIOS details,
+        memory information and security settings.
+      </Typography>
 
-        <TextField
-          multiline
-          rows={15}
-          fullWidth
-          label="Paste systeminfo or System.txt"
-          value={text}
-          onChange={(e) =>
-            setText(
-              e.target.value
-            )
-          }
-        />
+      <Grid 
+      container
+      spacing={3}
+      alignItems="stretch">
 
-        <Button
-          sx={{ mt: 2 }}
-          variant="contained"
-          onClick={handleAnalyze}
-        >
-          Analyze
-        </Button>
+        {/* LEFT SIDE */}
 
-      </Paper>
+        <Grid item xs={12} md={7}>
 
-      {result && (
+          <Paper
+            sx={{
+              p: 3,
+              borderRadius: 4,
+              height: "100%"
+            }}
+          >
 
-        <Grid
-          container
-          spacing={2}
-        >
+            <Typography
+              variant="h6"
+              gutterBottom
+            >
+              Input
+            </Typography>
 
-          <Grid item xs={12} md={4}>
-            <Card>
-              <CardContent>
-                <Typography>
-                  Hostname
-                </Typography>
-                <Typography variant="h6">
-                  {result.hostname}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
+            <TextField
+              multiline
+              rows={18}
+              fullWidth
+              label="Paste systeminfo.txt"
+              value={text}
+              onChange={(e) =>
+                setText(
+                  e.target.value
+                )
+              }
+               sx={{
+               "& .MuiOutlinedInput-root": {
+               borderRadius: 3
+               }
+                 }}
+            />
 
-          <Grid item xs={12} md={4}>
-            <Card>
-              <CardContent>
-                <Typography>
-                  OS Name
-                </Typography>
-                <Typography variant="h6">
-                  {result.osName}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
+            <Button
+              variant="contained"
+              size="large"
+              sx={{
+                mt: 2
+              }}
+              onClick={handleAnalyze}
+            >
+              Analyze
+            </Button>
 
-          <Grid item xs={12} md={4}>
-            <Card>
-              <CardContent>
-                <Typography>
-                  Available RAM
-                </Typography>
-                <Typography variant="h6">
-                  {result.availableMemory}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item xs={12} md={4}>
-            <Card>
-              <CardContent>
-                <Typography>
-                  BIOS Version
-                </Typography>
-                <Typography variant="h6">
-                  {result.biosVersion}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item xs={12} md={4}>
-            <Card>
-              <CardContent>
-                <Typography>
-                  Manufacturer
-                </Typography>
-                <Typography variant="h6">
-                  {result.manufacturer}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid item xs={12} md={4}>
-            <Card>
-              <CardContent>
-                <Typography>
-                  Model
-                </Typography>
-                <Typography variant="h6">
-                  {result.model}
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
+          </Paper>
 
         </Grid>
 
-      )}
+        {/* RIGHT SIDE */}
 
-    </div>
+        <Grid item xs={12} md={5}>
+
+          <Paper
+            sx={{
+              p: 3,
+              borderRadius: 4,
+              height: "100%",
+              minHeight: 450
+            }}
+          >
+
+            <Typography
+              variant="h6"
+              gutterBottom
+            >
+              Extracted Information
+            </Typography>
+
+            {!result && (
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: 500,
+                  textAlign: "center",
+                  color: "#64748b"
+                }}
+>
+
+              <Typography
+                color="text.secondary"
+              >
+                Paste a systeminfo file and
+                click Analyze.
+              </Typography>
+              </Box>
+
+            )}
+
+            {result && (
+
+              <Grid
+                container
+                spacing={2}
+                sx={{
+                maxHeight: 550,
+                overflowY: "auto",
+                pr: 1
+                 }}
+              >
+
+                <Grid item xs={12} md={6}>
+
+                  <Card
+                sx={{
+                   height: "100%",
+                    borderRadius: 3,
+                   boxShadow:
+                     "0 2px 12px rgba(0,0,0,0.08)"
+                      }}
+                    >
+
+                    <CardContent>
+
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        gap={1}
+                      >
+
+                        <ComputerIcon
+                          color="primary"
+                        />
+
+                        <Typography>
+                          Hostname
+                        </Typography>
+
+                      </Box>
+
+                      <Typography
+                        variant="h6"
+                      >
+                        {result.hostname}
+                      </Typography>
+
+                    </CardContent>
+
+                  </Card>
+
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+
+                  <Card
+                      sx={{
+                        height: "100%",
+                       borderRadius: 3,
+                        boxShadow:
+                         "0 2px 12px rgba(0,0,0,0.08)"
+                     }}
+                    >
+
+                    <CardContent>
+
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        gap={1}
+                      >
+
+                        <ComputerIcon
+                          color="primary"
+                        />
+
+                        <Typography>
+                          Operating System
+                        </Typography>
+
+                      </Box>
+
+                      <Typography
+                        variant="h6"
+                      >
+                        {result.osName}
+                      </Typography>
+
+                    </CardContent>
+
+                  </Card>
+
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+
+                  <Card
+                   sx={{
+                      height: "100%",
+                     borderRadius: 3,
+                     boxShadow:
+                        "0 2px 12px rgba(0,0,0,0.08)"
+                   }}
+                  >
+
+                    <CardContent>
+
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        gap={1}
+                      >
+
+                        <MemoryIcon
+                          color="success"
+                        />
+
+                        <Typography>
+                          Available RAM
+                        </Typography>
+
+                      </Box>
+
+                      <Typography
+                        variant="h6"
+                      >
+                        {result.availableMemory}
+                      </Typography>
+
+                    </CardContent>
+
+                  </Card>
+
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+
+                  <Card
+                  sx={{
+                    height: "100%",
+                    borderRadius: 3,
+                    boxShadow:
+                      "0 2px 12px rgba(0,0,0,0.08)"
+                 }}
+                  >
+
+                    <CardContent>
+
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        gap={1}
+                      >
+
+                        <StorageIcon
+                          color="warning"
+                        />
+
+                        <Typography>
+                          BIOS Version
+                        </Typography>
+
+                      </Box>
+
+                      <Typography
+                        variant="h6"
+                      >
+                        {result.biosVersion}
+                      </Typography>
+
+                    </CardContent>
+
+                  </Card>
+
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+
+                  <Card
+               sx={{
+              height: "100%",
+              borderRadius: 3,
+              boxShadow:
+            "0 2px 12px rgba(0,0,0,0.08)"
+             }}
+              >
+
+                    <CardContent>
+
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        gap={1}
+                      >
+
+                        <SecurityIcon
+                          color="error"
+                        />
+
+                        <Typography>
+                          Manufacturer
+                        </Typography>
+
+                      </Box>
+
+                      <Typography
+                        variant="h6"
+                      >
+                        {result.manufacturer}
+                      </Typography>
+
+                    </CardContent>
+
+                  </Card>
+
+                </Grid>
+
+                <Grid item xs={12} md={6}>
+
+                  <Card
+                    sx={{
+                     height: "100%",
+                      borderRadius: 3,
+                      boxShadow:
+                        "0 2px 12px rgba(0,0,0,0.08)"
+                    }}
+                    >
+
+                    <CardContent>
+
+                      <Box
+                        display="flex"
+                        alignItems="center"
+                        gap={1}
+                      >
+
+                        <ComputerIcon
+                          color="secondary"
+                        />
+
+                        <Typography>
+                          Device Model
+                        </Typography>
+
+                      </Box>
+
+                      <Typography
+                        variant="h6"
+                      >
+                        {result.model}
+                      </Typography>
+
+                    </CardContent>
+
+                  </Card>
+
+                </Grid>
+
+              </Grid>
+
+            )}
+
+          </Paper>
+
+        </Grid>
+
+      </Grid>
+
+    </Box>
 
   );
 

@@ -230,10 +230,12 @@ export default function HomePage() {
 
             <Typography>
 
-              Extract hostname,
-              TPM status,
-              PCR7 status
-              and OS information.
+              Quickly extract important
+              system details including
+              hostname, OS version,
+              BIOS information,
+              hardware model and
+              troubleshooting data.
 
             </Typography>
 
